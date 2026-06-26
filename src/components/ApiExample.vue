@@ -24,6 +24,7 @@
 
 <script>
 import axios from 'axios'
+import avatares from '../data/avatares.json'
 
 export default {
   name: 'ApiExample',
@@ -38,7 +39,7 @@ export default {
     async obtenerUsuarios() {
       try {
         const response = await axios.get(
-          'https://reqres.in/api/users',
+          'https://reqres.in/api/users?page=1',
           {
             headers: {
               'x-api-key': 'reqres_9b25783547074993864374693a6e67d6'
@@ -46,7 +47,13 @@ export default {
           }
         )
 
-        this.usuarios = response.data.data
+        this.usuarios = response.data.data.map(usuario => {
+          const avatarLocal = avatares.find(a => a.id === usuario.id)
+          return {
+            ...usuario,
+            avatar: avatarLocal ? avatarLocal.imagen : usuario.avatar
+          }
+        })
 
       } catch (error) {
         console.error('Error al obtener usuarios:', error)
